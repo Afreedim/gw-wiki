@@ -1,0 +1,2142 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="渗流理论、数值方法与 MODFLOW 6 实践笔记">
+      
+      
+      
+      
+        <link rel="prev" href="../units-and-shapes/">
+      
+      
+        <link rel="next" href="../derivation-in-full/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>公式为什么长这样 - 地下水流数值模拟知识库</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="地下水流数值模拟知识库" class="md-header__button md-logo" aria-label="地下水流数值模拟知识库" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            地下水流数值模拟知识库
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              公式为什么长这样
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="切换到深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="切换到浅色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="地下水流数值模拟知识库" class="md-nav__button md-logo" aria-label="地下水流数值模拟知识库" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    地下水流数值模拟知识库
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基础理论
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基础理论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-theory/concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渗流与连续介质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-theory/darcy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    达西定律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-theory/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    储水与释水
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-theory/governing-equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    控制方程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-theory/boundary-conditions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    定解条件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-theory/well-hydraulics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    井流理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-theory/water-balance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    水均衡
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    建模思想
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    建模思想
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../units-and-shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最小单元与网格形状
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公式为什么长这样
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公式为什么长这样
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        地下水力学里只有一条主干
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每个符号都在回答一个"如果没有它会怎样"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四个"为什么这么写"的解剖
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四个&#34;为什么这么写&#34;的解剖">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、为什么一定是散度套梯度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、为什么无压方程里会冒出平方项
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theis-r2t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、为什么 Theis 里的组合是 \(r^2/t\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、为什么水均衡总要减初值
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        该背的其实是一张开关表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        检验"真懂了"的四个反问
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推导完的最后一步：代回去算残差
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一句话
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-in-full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一条推导的全过程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-bridge/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数值分析→模拟
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数值分析→模拟
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-bridge/01-error/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    误差与收敛阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-bridge/05-multivariate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多元方程组与网格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-bridge/02-linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性方程组与迭代
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-bridge/03-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    时间步进与稳定性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-bridge/04-nonlinear/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非线性与反问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-bridge/06-free-surface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    潜水面为何只有 1.5 阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    有限差分七步
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    有限差分七步
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-methods/finite-difference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-methods/step1-mesh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一步 网格剖分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-methods/step2-discretize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二步 方程离散
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-methods/step3-conditions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三步 定解条件离散
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-methods/step4-assemble-solve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四步 组装与求解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-methods/step5-time-stepping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五步 时间步进
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-methods/step6-implement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六步 程序实现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-methods/step7-verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第七步 验证与后处理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    软件与案例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    软件与案例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-software/modflow6-flopy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MODFLOW 6 最小案例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    质量控制
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    质量控制
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-quality/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不收敛排查清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语中英对照
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署与更新
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        地下水力学里只有一条主干
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每个符号都在回答一个"如果没有它会怎样"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四个"为什么这么写"的解剖
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四个&#34;为什么这么写&#34;的解剖">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、为什么一定是散度套梯度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、为什么无压方程里会冒出平方项
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theis-r2t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、为什么 Theis 里的组合是 \(r^2/t\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、为什么水均衡总要减初值
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        该背的其实是一张开关表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        检验"真懂了"的四个反问
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推导完的最后一步：代回去算残差
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一句话
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">公式为什么长这样：推导的动机地图<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>"推一遍懂，合上书就忘，下次还得重推。"这不是记忆力问题，是<strong>记错了对象</strong>。</p>
+<p>推导没有新信息，它只是把一句物理话翻译成符号。如果你记的是符号链——<span class="arithmatex">\(\partial h/\partial t\)</span>、<span class="arithmatex">\(\nabla\cdot\)</span>、<span class="arithmatex">\(S_s\)</span>——那当然记不住，因为符号链里没有"为什么"。该记的是<strong>每一步在还哪笔账</strong>。</p>
+<h2 id="_2">地下水力学里只有一条主干<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>不管承压、无压、有井、有补给、变密度，推导都只有三句话：</p>
+<div class="arithmatex">\[
+\underbrace{\frac{d}{dt}\int_V S_s h\,dV}_{\text{记账：存了多少}}
+\;=\;
+\underbrace{-\oint_{\partial V}\mathbf{q}\cdot\mathbf{n}\,dA}_{\text{进出：流走多少}}
+\;+\;
+\underbrace{\int_V W\,dV}_{\text{源汇：外界给多少}}
+\]</div>
+<p>第二句是把 <span class="arithmatex">\(\mathbf{q}\)</span> 翻译成水头（达西定律 <span class="arithmatex">\(\mathbf{q}=-K\nabla h\)</span>），第三句是让 <span class="arithmatex">\(V\to0\)</span>（这就是"微分"的来源，不是数学游戏，是把"一块体积的账"变成"一点的账"）。</p>
+<p><strong>整本教材的推导都是这三句话的变体。</strong> 承压和无压的差别不在推导逻辑，只在 <span class="arithmatex">\(S_s\)</span> 与 <span class="arithmatex">\(\mu\)</span> 谁上场、<span class="arithmatex">\(T\)</span> 是不是常数。看懂了主干，剩下的都是开关。</p>
+<h2 id="_3">每个符号都在回答一个"如果没有它会怎样"<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>这是"为什么这么写"最有效的切入点：<strong>不要问它是什么，问删掉它会失去什么。</strong></p>
+<table>
+<thead>
+<tr>
+<th>符号 / 项</th>
+<th>它在回答什么</th>
+<th>删掉会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(h\)</span> 而不是 <span class="arithmatex">\(p\)</span></td>
+<td>重力能不能并进一个势函数</td>
+<td>方程里到处是 <span class="arithmatex">\(\rho g\)</span>，边界条件写成"压力已知"还要换算</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K\)</span></td>
+<td>这块介质有多能过水</td>
+<td>只剩纯扩散方程，跟地质无关</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(S_s\)</span></td>
+<td>水压变化时，水和骨架能挤出多少水</td>
+<td>方程退化成稳态，没有时间，也没有"抽水要等多久"</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(W\)</span></td>
+<td>井、补给、蒸发往哪儿放</td>
+<td>无法表达人类活动，模型成了纯自然实验</td>
+</tr>
+<tr>
+<td>定水头边界</td>
+<td>谁把水位"钉住"</td>
+<td>解可整体平移任意常数（矩阵奇异，秩亏 1）</td>
+</tr>
+<tr>
+<td>初始条件</td>
+<td>非稳态从哪儿出发</td>
+<td>只有稳态可解；硬给一个不满足方程的初值，第一步就振荡</td>
+</tr>
+</tbody>
+</table>
+<p>记这张表，比记十页推导有用。<strong>因为每个符号的位置都是被"必须有它"逼出来的，不是作者的选择。</strong></p>
+<h2 id="_4">四个"为什么这么写"的解剖<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_5">一、为什么一定是散度套梯度<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>两个物理事实各管一半：</p>
+<ul>
+<li>守恒说：净流入 = 储存增加，所以左边必须是<strong>散度</strong>形式（<span class="arithmatex">\(\nabla\cdot\mathbf{q}\)</span>，单位体积的净流出）；</li>
+<li>达西说：通量正比于<strong>梯度</strong>，所以 <span class="arithmatex">\(\mathbf{q}\)</span> 必须写成 <span class="arithmatex">\(-K\nabla h\)</span>。</li>
+</ul>
+<p>两个"必须"一拼，形式就唯一了。你没法写成 <span class="arithmatex">\(\nabla^2(Kh)\)</span> 或者 <span class="arithmatex">\(K\nabla^2h\)</span>——前者要求 <span class="arithmatex">\(K\)</span> 均匀，后者直接丢掉了 <span class="arithmatex">\(K\)</span> 的空间变化（非均质）。</p>
+<p><strong>这就是"为什么这么写"的答案：不是风格，是唯一解。</strong></p>
+<h3 id="_6">二、为什么无压方程里会冒出平方项<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>这是最多人卡住的一步。看它怎么来的：</p>
+<div class="arithmatex">\[
+T\nabla h = K\,h\,\nabla h = \frac{K}{2}\nabla(h^2)
+\]</div>
+<p>链式法则的恒等式，<span class="arithmatex">\(\frac{1}{2}\nabla(h^2)=h\nabla h\)</span>。所以无压（Dupuit）方程</p>
+<div class="arithmatex">\[
+\nabla\cdot(Kh\nabla h)=0 \quad\Longleftrightarrow\quad \nabla^2(h^2)=0\ (\text{均质})
+\]</div>
+<p><strong><span class="arithmatex">\(h^2\)</span> 不是被"构造"出来的技巧，是把 <span class="arithmatex">\(Kh\nabla h\)</span> 合并成一项的必然结果</strong>——因为 <span class="arithmatex">\(h\)</span> 既是水头又是饱和厚度，两个身份叠在一起，平方就出现了。承压含水层厚度固定，所以没有这个平方。</p>
+<p>一个判断：凡是看到方程里出现未知量的平方、乘积，就问"是不是有两个物理角色被同一个变量承担了"。这句话能解释地下水里绝大多数的非线性。</p>
+<h3 id="theis-r2t">三、为什么 Theis 里的组合是 <span class="arithmatex">\(r^2/t\)</span><a class="headerlink" href="#theis-r2t" title="Permanent link">&para;</a></h3>
+<p>那个组合不是猜的，是<strong>量纲分析和自相似</strong>逼出来的：</p>
+<ul>
+<li>方程里只有 <span class="arithmatex">\(S/T\)</span> 这一个带量纲的组合（量纲 <span class="arithmatex">\(\mathrm{T}/\mathrm{L^2}\)</span>），所以解只能依赖 <span class="arithmatex">\(r^2 S/(Tt)\)</span> 这类无量纲组；</li>
+<li>更本质的是：如果令 <span class="arithmatex">\(r\to\lambda r\)</span>、<span class="arithmatex">\(t\to\lambda^2 t\)</span>，方程形式不变（抛物型方程的自相似性）。既然方程在这个变换下不变，解也只能依赖不变量 <span class="arithmatex">\(r^2/t\)</span>。</li>
+</ul>
+<p>所以 <span class="arithmatex">\(u\)</span> 的<strong>结构</strong>是必然的，那个 <span class="arithmatex">\(4\)</span> 是<strong>约定</strong>——选它只是让常数项干净。<strong>分清"必然"和"约定"，是记住推导的关键</strong>：必然的记结构，约定的记一个字母。</p>
+<h3 id="_7">四、为什么水均衡总要减初值<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>储存量 <span class="arithmatex">\(\int S_s h\,dV\)</span> 的绝对值没有基准——水位从哪个高程算起是人为的。只有<strong>变化量</strong>有物理意义。所以水均衡方程里永远出现 <span class="arithmatex">\(h-h_0\)</span>，这不是书写习惯，是因为"存量"没有绝对零点，而"流量"有。</p>
+<p>同理，定水头边界的作用也不是"给个数"，而是<strong>给整个场一个基准</strong>——没有它，解可以整体平移（秩亏 1，见<a href="../../02-bridge/05-multivariate/">多元方程组与网格</a>）。</p>
+<h2 id="_8">该背的其实是一张开关表<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>推导的主干不变，变体只是在几个位置拨开关。记住"哪个开关管哪一项"，比重推一遍快得多。</p>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th>方程哪里变</th>
+<th>哪里绝不变</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>承压 → 无压</td>
+<td><span class="arithmatex">\(T=Kb\)</span> 变成 <span class="arithmatex">\(T=Kh\)</span>，出现 <span class="arithmatex">\(h^2\)</span></td>
+<td>守恒的散度形式</td>
+</tr>
+<tr>
+<td>加补给 / 抽水</td>
+<td>右端多一个 <span class="arithmatex">\(W\)</span>（含井的 <span class="arithmatex">\(\delta\)</span> 项）</td>
+<td>左边</td>
+</tr>
+<tr>
+<td>均质 → 非均质</td>
+<td><span class="arithmatex">\(K\)</span> 移进散度里，不能提出去</td>
+<td>达西的梯度形式</td>
+</tr>
+<tr>
+<td>各向同性 → 各向异性</td>
+<td><span class="arithmatex">\(K\)</span> 变张量 <span class="arithmatex">\(\mathbf{K}\)</span>，<span class="arithmatex">\(\nabla\cdot(\mathbf{K}\nabla h)\)</span></td>
+<td>散度结构</td>
+</tr>
+<tr>
+<td>加密度变化</td>
+<td>势函数换成 <span class="arithmatex">\(\phi=\rho g z+p\)</span> 的淡水头</td>
+<td>记账方式</td>
+</tr>
+<tr>
+<td>稳态</td>
+<td>删掉 <span class="arithmatex">\(S_s\partial h/\partial t\)</span></td>
+<td>边界条件的处理</td>
+</tr>
+<tr>
+<td>变饱和</td>
+<td><span class="arithmatex">\(K\to K(\psi)\)</span>、<span class="arithmatex">\(S_s\to C(\psi)\)</span>，方程变非线性</td>
+<td>质量守恒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这张表能覆盖 90% 的"这公式我没见过"的时刻</strong>：先找它在表里属于哪一行，就知道该动哪一项。</p>
+<h2 id="_9">检验"真懂了"的四个反问<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>比反复推导更有效的检验，是<strong>扰动一个假设，问哪一项会动</strong>：</p>
+<ol>
+<li>把 <span class="arithmatex">\(K\)</span> 换成各向异性张量，方程哪一项变？（答案：只有 <span class="arithmatex">\(\nabla\cdot(\mathbf{K}\nabla h)\)</span> 里的 <span class="arithmatex">\(K\)</span>，边界条件不变）</li>
+<li>水可压缩、骨架不可压缩，<span class="arithmatex">\(S_s\)</span> 里哪一项消失？（只剩水的压缩项，比骨架项小一个数量级）</li>
+<li>抽水井改成定水头井，模型哪一部分变？（源项从 <span class="arithmatex">\(W\)</span> 变成边界条件，水均衡的记账方式跟着变）</li>
+<li>把 Dupuit 假设去掉（允许垂向流），<span class="arithmatex">\(h^2\)</span> 还在吗？（不在，回到三维 Laplace，非线性消失但维度上升）</li>
+</ol>
+<p>四个都能答上，说明你掌握的是<strong>结构</strong>，不是符号。</p>
+<h2 id="_10">推导完的最后一步：代回去算残差<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>"再读一遍推导"几乎不能发现错误，因为你会沿着同一条思路再错一次。<strong>可靠的办法是把结果代回原方程，数值算残差。</strong></p>
+<p>拿 Theis 解做示范（<code>theis_check.py</code>）：把 <span class="arithmatex">\(s=\dfrac{Q}{4\pi T}W(u)\)</span> 代回 <span class="arithmatex">\(S\partial s/\partial t = T(\partial^2 s/\partial r^2+\frac{1}{r}\partial s/\partial r)\)</span>，用差分算左右两端之差：</p>
+<table>
+<thead>
+<tr>
+<th>差分步长 <span class="arithmatex">\(h\)</span></th>
+<th>相对残差</th>
+<th>比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.0</td>
+<td>1.06×10⁻¹</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>2.90×10⁻²</td>
+<td>3.64</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>7.44×10⁻³</td>
+<td>3.90</td>
+</tr>
+<tr>
+<td>0.25</td>
+<td>1.87×10⁻³</td>
+<td>3.97</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>3.01×10⁻⁴</td>
+<td>6.22</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>1.39×10⁻⁴</td>
+<td>2.17</td>
+</tr>
+</tbody>
+</table>
+<p>残差按 <span class="arithmatex">\(h^2\)</span> 干净地降到 <span class="arithmatex">\(10^{-3}\)</span> 量级——<strong>这说明解确实是方程的精确解，差的只是我用差分近似导数。</strong> 步长再小，残差不再降甚至反弹，那是浮点相减吃掉了有效数字（灾难性抵消），不是推导错。</p>
+<p>这个动作十分钟，比推十遍都踏实：<strong>它把"我记住了吗"变成"它对不对"，前者靠感觉，后者有数字。</strong></p>
+<h2 id="_11">一句话<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>推导不是要背的链条，是<strong>记账 → 翻译 → 取极限</strong>的三步循环。记不住，是因为你在记符号；该记的是每步在还哪笔账、每个符号缺了会怎样。真正需要背的只有那张开关表，其余都能现场推出来。</p>
+<p>参考：Bear《Dynamics of Fluids in Porous Media》第 5 章（守恒与控制体推导）；de Marsily《Quantitative Hydrogeology》第 5、7 章；Farlow《Partial Differential Equations for Scientists and Engineers》关于自相似解的章节。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/vendor/tex-svg.js"></script>
+      
+    
+  </body>
+</html>

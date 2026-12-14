@@ -1,0 +1,40 @@
+/* 公式与表格的排版微调 */
+mjx-container[display="true"] {
+  margin: 1.4em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+/* 公式容器在窄屏可横向滚动，避免撑破版面 */
+.arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* 表格：浅灰表头，行内公式不折行 */
+.md-typeset table:not([class]) th {
+  background-color: var(--md-default-fg-color--lightest);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) td {
+  vertical-align: top;
+}
+
+/* 代码块字号略小，长行可读 */
+.md-typeset pre > code {
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+/* 图片与图注 */
+.md-typeset figure {
+  margin: 1.2em 0;
+}
+
+.md-typeset figcaption {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+  text-align: center;
+}
